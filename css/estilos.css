@@ -295,6 +295,28 @@ p { max-width: 70ch; margin: 0 0 var(--e-4); }
 .redes a:hover { border-color: var(--linea); background: #f7f9fb; }
 .redes i { color: var(--marca); font-size: 16px; width: 18px; text-align: center; }
 
+.cafe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3);
+  margin: var(--e-4) 0 0;
+  max-width: none;
+}
+
+.boton-cafe {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-color: var(--marca);
+  color: var(--marca);
+  background: #fff;
+  text-decoration: none;
+}
+
+.boton-cafe:hover { background: #eef3f8; }
+.icono-cafe { flex: none; }
+
 /* ── blog ─────────────────────────────────────────────────────────────────── */
 .entrada { border-top: 1px solid var(--linea-suave); padding: var(--e-4) 0; }
 .entrada:last-child { border-bottom: 1px solid var(--linea-suave); }
