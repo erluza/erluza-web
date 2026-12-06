@@ -247,6 +247,21 @@ def main():
         except OSError:
             pass
 
+    for carpeta in BLOG.iterdir():
+        if not carpeta.is_dir() or carpeta.name.startswith(("_", ".")):
+            continue
+        pagina = carpeta / "index.html"
+        if not pagina.exists():
+            continue
+        try:
+            if MARCA not in pagina.read_text(encoding="utf-8")[:300]:
+                continue
+            pagina.unlink()
+            if not any(carpeta.iterdir()):
+                carpeta.rmdir()
+        except OSError:
+            pass
+
     for entrada in entradas:
         dt = entrada["fecha_dt"]
         fecha_larga = f"{dt.day} de {MESES[dt.month - 1]} de {dt.year}"
@@ -260,14 +275,16 @@ def main():
             .replace("{{slug}}", entrada["slug"])
             .replace("{{contenido}}", entrada["html"])
         )
-        (BLOG / f"{entrada['slug']}.html").write_text(pagina, encoding="utf-8")
+        destino = BLOG / entrada["slug"]
+        destino.mkdir(exist_ok=True)
+        (destino / "index.html").write_text(pagina, encoding="utf-8")
 
     datos = [
         {
             "titulo": e["titulo"],
             "fecha": e["fecha"],
             "resumen": e["resumen"],
-            "url": f"blog/{e['slug']}.html",
+            "url": f"{e['slug']}/",
         }
         for e in entradas
     ]
@@ -280,8 +297,8 @@ def main():
         encoding="utf-8",
     )
 
-    urls = [SITIO + "/", SITIO + "/sobre-mi.html", SITIO + "/blog.html"]
-    urls += [f"{SITIO}/blog/{e['slug']}.html" for e in entradas]
+    urls = [SITIO + "/", SITIO + "/sobre-mi/", SITIO + "/blog/"]
+    urls += [f"{SITIO}/blog/{e['slug']}/" for e in entradas]
     lineas = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

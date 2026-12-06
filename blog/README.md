@@ -27,7 +27,7 @@ python3 publicar.py
 
 Eso genera:
 
-- `blog/<nombre>.html`: la página de la entrada
+- `blog/<nombre>/index.html`: la página de la entrada, que se ve en `/blog/<nombre>/`
 - `blog/entradas.js`: la lista que carga `blog.html`
 
 Las entradas se ordenan por fecha, de la más nueva a la más vieja. Al borrar una entrada, su página generada se borra en la próxima ejecución.

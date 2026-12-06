@@ -4,7 +4,7 @@
   const TEXTOS = {
     es: {
       'salto': 'Saltar al contenido',
-      'doc.titulo': 'erluza | proyectos de software, hardware y retro',
+      'doc.titulo': 'erluza / inicio',
       'doc.desc': 'Portfolio de erluza, desarrollador argentino. Proyectos de colectivos y trenes del AMBA, un lenguaje hecho en broma y un navegador para PS2.',
       'nav.secciones': 'Secciones',
       'nav.inicio': 'Inicio',
@@ -29,8 +29,8 @@
       'accion.abrir': 'Abrir sitio',
       'redes.titulo': 'Redes y contacto',
       'cafe.boton': 'Invitame un café',
-      'cafe.texto': 'Si algo te sirvió, podés convidarme uno.',
-      'sobre.doc.titulo': 'Sobre mí | erluza, desarrollador argentino',
+      'cafe.texto': 'si les es útil algo pueden aportar a la causa!!!',
+      'sobre.doc.titulo': 'erluza / sobre mí',
       'sobre.doc.desc': 'Programación, hardware, Linux y juegos retro. La experiencia de erluza con HTML/CSS/JS, Python y C/C++, y sus proyectos para PS2, Dreamcast y PSP.',
       'sobre.titulo': 'Sobre mí',
       'sobre.intro': 'soy erluza, hago boludeces con la pc!',
@@ -45,7 +45,7 @@
     },
     en: {
       'salto': 'Skip to content',
-      'doc.titulo': 'erluza | software, hardware and retro projects',
+      'doc.titulo': 'erluza / home',
       'doc.desc': "erluza's portfolio: Buenos Aires bus and train projects, a joke language and a browser for the PlayStation 2.",
       'nav.secciones': 'Sections',
       'nav.inicio': 'Home',
@@ -70,8 +70,8 @@
       'accion.abrir': 'Open site',
       'redes.titulo': 'Links and contact',
       'cafe.boton': 'Buy me a coffee',
-      'cafe.texto': 'If something was useful, you can buy me one.',
-      'sobre.doc.titulo': 'About me | erluza, Argentine developer',
+      'cafe.texto': 'if something here is useful, you can chip in!!!',
+      'sobre.doc.titulo': 'erluza / about me',
       'sobre.doc.desc': "Programming, hardware, Linux and retro games. erluza's work with HTML/CSS/JS, Python and C/C++, and projects for PS2, Dreamcast and PSP.",
       'sobre.titulo': 'About me',
       'sobre.intro': "I'm erluza, I do dumb stuff on the PC!",
@@ -149,6 +149,14 @@
     pintarCuenta();
   }
 
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href$="/"]').forEach(a => {
+      const href = a.getAttribute('href');
+      if (href.indexOf('://') !== -1 || href.indexOf('mailto:') === 0) return;
+      a.setAttribute('href', href + 'index.html');
+    });
+  }
+
   const lista = document.getElementById('lista-blog');
   if (!lista) return;
 
@@ -160,11 +168,13 @@
     return m ? m[3] + '-' + m[2] + '-' + m[1] : '';
   };
 
+  const urlEntrada = url => location.protocol === 'file:' ? url + 'index.html' : url;
+
   lista.innerHTML = entradas.map(e => `
     <article class="entrada">
       <p class="entrada-meta"><time datetime="${esc(aIso(e.fecha))}">${esc(e.fecha)}</time></p>
-      <h2><a href="${esc(e.url)}">${esc(e.titulo)}</a></h2>
+      <h2><a href="${esc(urlEntrada(e.url))}">${esc(e.titulo)}</a></h2>
       <p class="entrada-resumen">${esc(e.resumen)}</p>
-      <p class="entrada-pie"><a class="boton boton-chico" href="${esc(e.url)}">Leer</a></p>
+      <p class="entrada-pie"><a class="boton boton-chico" href="${esc(urlEntrada(e.url))}">Leer</a></p>
     </article>`).join('');
 })();

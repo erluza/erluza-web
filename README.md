@@ -3,10 +3,9 @@
 Sitio personal de erluza. HTML, CSS y JavaScript, sin build ni dependencias.
 
 - `index.html`: inicio y proyectos
-- `sobre-mi.html`
-- `blog.html`
-- `blog/`: entradas en Markdown y `entradas.js` generado
-- `publicar.py`: regenera `blog/entradas.js`
+- `sobre-mi/`: página personal
+- `blog/`: índice del blog, entradas en Markdown y `entradas.js`
+- `publicar.py`: regenera las páginas del blog, `blog/entradas.js` y `sitemap.xml`
 
 ## Publicar una entrada
 
@@ -22,4 +21,6 @@ Sitio personal de erluza. HTML, CSS y JavaScript, sin build ni dependencias.
 2. Ejecutar `python3 publicar.py`.
 3. Hacer commit y push.
 
-En GitHub, el workflow `.github/workflows/publicar.yml` ejecuta el script cuando cambia un `.md` o `.txt` de `blog/` y commitea `blog/entradas.js`. GitHub Pages publica el resultado.
+La página queda en `blog/<nombre>/index.html` y se ve en `/blog/<nombre>/`.
+
+En GitHub, el workflow `.github/workflows/publicar.yml` ejecuta el script cuando cambia un `.md` o `.txt` de `blog/` y commitea las páginas y el sitemap. GitHub Pages publica el resultado.
