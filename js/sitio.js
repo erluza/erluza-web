@@ -5,7 +5,7 @@
     es: {
       'salto': 'Saltar al contenido',
       'doc.titulo': 'erluza / inicio',
-      'doc.desc': 'Portfolio de erluza, desarrollador argentino. Proyectos de colectivos y trenes del AMBA, un lenguaje hecho en broma y un navegador para PS2.',
+      'doc.desc': 'Sitio personal de erluza: programación, hardware, Linux y juegos retro. Proyectos, experimentos y notas.',
       'nav.secciones': 'Secciones',
       'nav.inicio': 'Inicio',
       'nav.sobre': 'Sobre mí',
@@ -46,7 +46,7 @@
     en: {
       'salto': 'Skip to content',
       'doc.titulo': 'erluza / home',
-      'doc.desc': "erluza's portfolio: Buenos Aires bus and train projects, a joke language and a browser for the PlayStation 2.",
+      'doc.desc': "erluza's personal site: programming, hardware, Linux and retro games. Projects, experiments and notes.",
       'nav.secciones': 'Sections',
       'nav.inicio': 'Home',
       'nav.sobre': 'About me',
