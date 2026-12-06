@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>erluza | compilaciones y herramientas</title>
-<meta name="description" content="Proyectos de erluza: horarios de colectivos y trenes, ports, lenguajes y herramientas.">
+<title data-i18n="doc.titulo">erluza | compilaciones y herramientas</title>
+<meta name="description" content="Proyectos de erluza: horarios de colectivos y trenes, ports, lenguajes y herramientas." data-i18n-content="doc.desc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link rel="stylesheet" href="css/estilos.css">
@@ -12,36 +12,39 @@
 </head>
 <body>
 
-<a class="salto" href="#contenido">Saltar al contenido</a>
+<a class="salto" href="#contenido" data-i18n="salto">Saltar al contenido</a>
 
 <header class="cabecera">
   <div class="barra">
     <a class="marca" href="index.html">
       <img src="assets/logo.png" alt="erluza" width="107" height="26">
-      <span class="marca-bajada">compilaciones y herramientas</span>
     </a>
   </div>
-  <nav class="nav" aria-label="Secciones">
-    <a href="index.html" aria-current="page">Inicio</a>
-    <a href="sobre-mi.html">Sobre mí</a>
-    <a href="blog.html">Blog</a>
+  <nav class="nav" aria-label="Secciones" data-i18n-aria="nav.secciones">
+    <a href="index.html" aria-current="page" data-i18n="nav.inicio">Inicio</a>
+    <a href="sobre-mi.html" data-i18n="nav.sobre">Sobre mí</a>
+    <a href="blog.html" data-i18n="nav.blog">Blog</a>
+    <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="idioma.grupo">
+      <button type="button" class="idioma" data-idioma="es" aria-pressed="true">ES</button>
+      <button type="button" class="idioma" data-idioma="en" aria-pressed="false">EN</button>
+    </div>
   </nav>
 </header>
 
 <main id="contenido">
 
   <section class="heroe" aria-labelledby="presentacion">
-    <h1 id="presentacion">soy erluza, hago boludeces con la pc!</h1>
-    <p class="intro">experimento con programación, hardware, linux y videojuegos. en esta página comparto algunas de las cosas que hice. también hay links de contacto!</p>
+    <h1 id="presentacion" data-i18n="hero.titulo">soy erluza, hago boludeces con la pc!</h1>
+    <p class="intro" data-i18n="hero.intro">experimento con programación, hardware, linux y videojuegos. en esta página comparto algunas de las cosas que hice. también hay links de contacto!</p>
     <div class="acciones">
-      <a class="boton" href="sobre-mi.html">Sobre mí</a>
-      <a class="boton" href="blog.html">Blog</a>
+      <a class="boton" href="sobre-mi.html" data-i18n="nav.sobre">Sobre mí</a>
+      <a class="boton" href="blog.html" data-i18n="nav.blog">Blog</a>
     </div>
   </section>
 
   <section class="seccion" aria-labelledby="titulo-proyectos">
     <div class="seccion-cabeza">
-      <h2 id="titulo-proyectos">Proyectos</h2>
+      <h2 id="titulo-proyectos" data-i18n="proyectos">Proyectos</h2>
       <p class="muted" id="cuenta-proyectos">9 proyectos</p>
     </div>
 
@@ -50,112 +53,112 @@
       <article class="tarjeta">
         <div class="tarjeta-cabeza">
           <span class="chip" style="--chip:#d4002a"></span>
-          <span class="categoria">Herramientas</span>
+          <span class="categoria" data-i18n="cat.herramientas">Herramientas</span>
         </div>
         <h3>OptiCraft Heritage</h3>
-        <p>Directorio de ports comunitarios de OptiCraft Heritage y herramientas para editar paquetes de texturas en el navegador.</p>
+        <p data-i18n="desc.opticraft">Directorio de ports comunitarios de OptiCraft Heritage y herramientas para editar paquetes de texturas en el navegador.</p>
         <div class="tarjeta-pie">
-          <a class="boton boton-chico" href="https://ocheritage.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir OptiCraft Heritage">Abrir sitio</a>
-          <a class="boton boton-chico" href="https://github.com/erluza/ocheritage" target="_blank" rel="noopener" aria-label="OptiCraft Heritage en GitHub">GitHub</a>
+          <a class="boton boton-chico" href="https://ocheritage.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir OptiCraft Heritage" data-abrir="OptiCraft Heritage" data-i18n="accion.abrir">Abrir sitio</a>
+          <a class="boton boton-chico" href="https://github.com/erluza/ocheritage" target="_blank" rel="noopener" aria-label="OptiCraft Heritage en GitHub" data-github="OptiCraft Heritage">GitHub</a>
         </div>
       </article>
 
       <article class="tarjeta">
         <div class="tarjeta-cabeza">
           <span class="chip" style="--chip:#173a6b"></span>
-          <span class="categoria">Transporte</span>
+          <span class="categoria" data-i18n="cat.aplicaciones">Aplicaciones</span>
         </div>
         <h3>Horarios Línea 98</h3>
-        <p>Arribos en tiempo real y horarios de la línea 98 en el sur del AMBA.</p>
+        <p data-i18n="desc.l98">Arribos en tiempo real y horarios de la línea 98 en el sur del AMBA.</p>
         <div class="tarjeta-pie">
-          <a class="boton boton-chico" href="https://horarioslinea98.site/" target="_blank" rel="noopener" aria-label="Abrir Horarios Línea 98">Abrir sitio</a>
+          <a class="boton boton-chico" href="https://horarioslinea98.site/" target="_blank" rel="noopener" aria-label="Abrir Horarios Línea 98" data-abrir="Horarios Línea 98" data-i18n="accion.abrir">Abrir sitio</a>
         </div>
       </article>
 
       <article class="tarjeta">
         <div class="tarjeta-cabeza">
           <span class="chip" style="--chip:#173a6b"></span>
-          <span class="categoria">Transporte</span>
+          <span class="categoria" data-i18n="cat.aplicaciones">Aplicaciones</span>
         </div>
         <h3>OpenLlega</h3>
-        <p>Arribos de colectivos del AMBA de varias empresas, con actualización automática y ubicación del usuario.</p>
+        <p data-i18n="desc.openllega">Arribos de colectivos del AMBA de varias empresas, con actualización automática y ubicación del usuario.</p>
         <div class="tarjeta-pie">
-          <a class="boton boton-chico" href="https://open-llega.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir OpenLlega">Abrir sitio</a>
+          <a class="boton boton-chico" href="https://open-llega.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir OpenLlega" data-abrir="OpenLlega" data-i18n="accion.abrir">Abrir sitio</a>
         </div>
       </article>
 
       <article class="tarjeta">
         <div class="tarjeta-cabeza">
-          <span class="chip" style="--chip:#8a5a00"></span>
-          <span class="categoria">Comunidad</span>
+          <span class="chip" style="--chip:#173a6b"></span>
+          <span class="categoria" data-i18n="cat.aplicaciones">Aplicaciones</span>
         </div>
         <h3>Bondibase</h3>
-        <p>Reseñas y calificaciones de líneas de colectivo del AMBA, con alertas de servicio y tarjetas para compartir.</p>
+        <p data-i18n="desc.bondibase">Reseñas y calificaciones de líneas de colectivo del AMBA, con alertas de servicio y tarjetas para compartir.</p>
         <div class="tarjeta-pie">
-          <a class="boton boton-chico" href="https://bondibase.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir Bondibase">Abrir sitio</a>
-          <a class="boton boton-chico" href="https://github.com/erluza/bondibase" target="_blank" rel="noopener" aria-label="Bondibase en GitHub">GitHub</a>
+          <a class="boton boton-chico" href="https://bondibase.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir Bondibase" data-abrir="Bondibase" data-i18n="accion.abrir">Abrir sitio</a>
+          <a class="boton boton-chico" href="https://github.com/erluza/bondibase" target="_blank" rel="noopener" aria-label="Bondibase en GitHub" data-github="Bondibase">GitHub</a>
         </div>
       </article>
 
       <article class="tarjeta">
         <div class="tarjeta-cabeza">
           <span class="chip" style="--chip:#173a6b"></span>
-          <span class="categoria">Transporte</span>
+          <span class="categoria" data-i18n="cat.aplicaciones">Aplicaciones</span>
         </div>
         <h3>OpenSOFSE</h3>
-        <p>Cartelera de arribos, radar GPS y horarios de los trenes del AMBA, con datos públicos de SOFSE.</p>
+        <p data-i18n="desc.sofse">Cartelera de arribos, radar GPS y horarios de los trenes del AMBA, con datos públicos de SOFSE.</p>
         <div class="tarjeta-pie">
-          <a class="boton boton-chico" href="https://opensofse.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir OpenSOFSE">Abrir sitio</a>
-          <a class="boton boton-chico" href="https://github.com/erluza/OpenSOFSE" target="_blank" rel="noopener" aria-label="OpenSOFSE en GitHub">GitHub</a>
+          <a class="boton boton-chico" href="https://opensofse.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir OpenSOFSE" data-abrir="OpenSOFSE" data-i18n="accion.abrir">Abrir sitio</a>
+          <a class="boton boton-chico" href="https://github.com/erluza/OpenSOFSE" target="_blank" rel="noopener" aria-label="OpenSOFSE en GitHub" data-github="OpenSOFSE">GitHub</a>
         </div>
       </article>
 
       <article class="tarjeta">
         <div class="tarjeta-cabeza">
           <span class="chip" style="--chip:#173a6b"></span>
-          <span class="categoria">Transporte</span>
+          <span class="categoria" data-i18n="cat.aplicaciones">Aplicaciones</span>
         </div>
         <h3>Línea 582</h3>
-        <p>Arribos en tiempo real, mapa de unidades y paradas de la línea 582.</p>
+        <p data-i18n="desc.l582">Arribos en tiempo real, mapa de unidades y paradas de la línea 582.</p>
         <div class="tarjeta-pie">
-          <a class="boton boton-chico" href="https://linea582.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir Línea 582">Abrir sitio</a>
+          <a class="boton boton-chico" href="https://linea582.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir Línea 582" data-abrir="Línea 582" data-i18n="accion.abrir">Abrir sitio</a>
         </div>
       </article>
 
       <article class="tarjeta">
         <div class="tarjeta-cabeza">
           <span class="chip" style="--chip:#6b3f8a"></span>
-          <span class="categoria">Experimentos</span>
+          <span class="categoria" data-i18n="cat.experimentos">Experimentos</span>
         </div>
         <h3>B--</h3>
-        <p>Lenguaje de programación mínimo hecho en broma, con intérprete de bytecode en C99 y una implementación de referencia en Python.</p>
+        <p data-i18n="desc.b">Lenguaje de programación mínimo hecho en broma, con intérprete de bytecode en C99 y una implementación de referencia en Python.</p>
         <div class="tarjeta-pie">
-          <a class="boton boton-chico" href="https://github.com/erluza/bmm-lang" target="_blank" rel="noopener" aria-label="B-- en GitHub">GitHub</a>
+          <a class="boton boton-chico" href="https://github.com/erluza/bmm-lang" target="_blank" rel="noopener" aria-label="B-- en GitHub" data-github="B--">GitHub</a>
         </div>
       </article>
 
       <article class="tarjeta">
         <div class="tarjeta-cabeza">
-          <span class="chip" style="--chip:#173a6b"></span>
-          <span class="categoria">Web</span>
+          <span class="chip" style="--chip:#d4002a"></span>
+          <span class="categoria" data-i18n="cat.herramientas">Herramientas</span>
         </div>
         <h3>OpenBoast</h3>
-        <p>Alternativa casera a TravelBoast: recorridos animados con vehículo, carteles y grabación en el navegador.</p>
+        <p data-i18n="desc.openboast">Alternativa casera a TravelBoast: recorridos animados con vehículo, carteles y grabación en el navegador.</p>
         <div class="tarjeta-pie">
-          <a class="boton boton-chico" href="https://openboast.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir OpenBoast">Abrir sitio</a>
-          <a class="boton boton-chico" href="https://github.com/erluza/openboast" target="_blank" rel="noopener" aria-label="OpenBoast en GitHub">GitHub</a>
+          <a class="boton boton-chico" href="https://openboast.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir OpenBoast" data-abrir="OpenBoast" data-i18n="accion.abrir">Abrir sitio</a>
+          <a class="boton boton-chico" href="https://github.com/erluza/openboast" target="_blank" rel="noopener" aria-label="OpenBoast en GitHub" data-github="OpenBoast">GitHub</a>
         </div>
       </article>
 
       <article class="tarjeta">
         <div class="tarjeta-cabeza">
           <span class="chip" style="--chip:#6b3f8a"></span>
-          <span class="categoria">PS2</span>
+          <span class="categoria" data-i18n="cat.experimentos">Experimentos</span>
         </div>
         <h3>S2M Browser</h3>
-        <p>Navegador web para PlayStation 2 escrito en C: motor HTML5/CSS propio, red HTTP y teclado y mouse USB.</p>
+        <p data-i18n="desc.s2m">Navegador web para PlayStation 2 escrito en C: motor HTML5/CSS propio, red HTTP y teclado y mouse USB.</p>
         <div class="tarjeta-pie">
-          <a class="boton boton-chico" href="https://github.com/erluza/s2m-browser" target="_blank" rel="noopener" aria-label="S2M Browser en GitHub">GitHub</a>
+          <a class="boton boton-chico" href="https://github.com/erluza/s2m-browser" target="_blank" rel="noopener" aria-label="S2M Browser en GitHub" data-github="S2M Browser">GitHub</a>
         </div>
       </article>
 
@@ -163,7 +166,7 @@
   </section>
 
   <section class="seccion" aria-labelledby="redes-titulo">
-    <h2 id="redes-titulo">Redes y contacto</h2>
+    <h2 id="redes-titulo" data-i18n="redes.titulo">Redes y contacto</h2>
     <ul class="redes">
       <li><a href="mailto:erluzamanca@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span class="mono">erluzamanca@gmail.com</span></a></li>
       <li><a href="https://discord.com/users/1551979187529846795" rel="me"><i class="fa-brands fa-discord" aria-hidden="true"></i><span>Discord</span></a></li>

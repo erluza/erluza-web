@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sobre mí | erluza</title>
-<meta name="description" content="erluza: programación, hardware, Linux y videojuegos.">
+<title data-i18n="sobre.doc.titulo">Sobre mí | erluza</title>
+<meta name="description" content="erluza: programación, hardware, Linux y videojuegos." data-i18n-content="sobre.doc.desc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link rel="stylesheet" href="css/estilos.css">
@@ -12,38 +12,51 @@
 </head>
 <body>
 
-<a class="salto" href="#contenido">Saltar al contenido</a>
+<a class="salto" href="#contenido" data-i18n="salto">Saltar al contenido</a>
 
 <header class="cabecera">
   <div class="barra">
     <a class="marca" href="index.html">
       <img src="assets/logo.png" alt="erluza" width="107" height="26">
-      <span class="marca-bajada">compilaciones y herramientas</span>
     </a>
   </div>
-  <nav class="nav" aria-label="Secciones">
-    <a href="index.html">Inicio</a>
-    <a href="sobre-mi.html" aria-current="page">Sobre mí</a>
-    <a href="blog.html">Blog</a>
+  <nav class="nav" aria-label="Secciones" data-i18n-aria="nav.secciones">
+    <a href="index.html" data-i18n="nav.inicio">Inicio</a>
+    <a href="sobre-mi.html" aria-current="page" data-i18n="nav.sobre">Sobre mí</a>
+    <a href="blog.html" data-i18n="nav.blog">Blog</a>
+    <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="idioma.grupo">
+      <button type="button" class="idioma" data-idioma="es" aria-pressed="true">ES</button>
+      <button type="button" class="idioma" data-idioma="en" aria-pressed="false">EN</button>
+    </div>
   </nav>
 </header>
 
 <main id="contenido">
 
-  <h1>Sobre mí</h1>
-  <p class="intro">soy erluza, hago boludeces con la pc!</p>
+  <h1 data-i18n="sobre.titulo">Sobre mí</h1>
 
-  <p>tengo conocimientos de HTML/CSS/JS, Python y C/C++. empecé a experimentar con programación alrededor de 2017, inicialmente con Visual Basic. aprendo principalmente por mi cuenta, investigando y experimentando, aunque también suelo apoyarme en herramientas modernas (guiño guiño) para desarrollar algunas de mis ideas. no considero que todavía tenga los conocimientos suficientes, pero hice cosas interesantes.</p>
+  <div class="sobre">
+    <div class="sobre-texto">
+      <p class="intro" data-i18n="sobre.intro">soy erluza, hago boludeces con la pc!</p>
 
-  <p>me gusta desarrollar aplicaciones, experimentar con hardware, modificar algunos juegos que me gustan y curiosear cómo están hechos. también tengo bastante interés por el software retro y el desarrollo para plataformas con recursos limitados. hice experimentos y proyectos para PlayStation 2, Dreamcast, PSP, Nintendo DS y PC de bajos recursos.</p>
+      <p data-i18n="sobre.p1">tengo conocimientos de HTML/CSS/JS, Python y C/C++. empecé a experimentar con programación alrededor de 2017, inicialmente con Visual Basic. aprendo principalmente por mi cuenta, investigando y experimentando, aunque también suelo apoyarme en herramientas modernas (guiño guiño) para desarrollar algunas de mis ideas. no considero que todavía tenga los conocimientos suficientes, pero hice cosas interesantes.</p>
 
-  <p>uso Linux habitualmente (actualmente EndeavourOS) y suelo trabajar con Git y GitHub. me interesa profundizar en lenguajes como Rust y Go, aunque sigo siendo ferviente seguidor de los lenguajes con las que empecé.</p>
+      <p data-i18n="sobre.p2">me gusta desarrollar aplicaciones, experimentar con hardware, modificar algunos juegos que me gustan y curiosear cómo están hechos. también tengo bastante interés por el software retro y el desarrollo para plataformas con recursos limitados. hice experimentos y proyectos para PlayStation 2, Dreamcast, PSP, Nintendo DS y PC de bajos recursos.</p>
 
-  <p>en esta página tengo varios de mis proyectos y experimentos. algunos están terminados, otros siguen en desarrollo y otros quedaron por el camino.</p>
+      <p data-i18n="sobre.p3">uso Linux habitualmente (actualmente EndeavourOS) y suelo trabajar con Git y GitHub. me interesa profundizar en lenguajes como Rust y Go, aunque sigo siendo ferviente seguidor de los lenguajes con las que empecé.</p>
+
+      <p data-i18n="sobre.p4">en esta página tengo varios de mis proyectos y experimentos. algunos están terminados, otros siguen en desarrollo y otros quedaron por el camino.</p>
+    </div>
+
+    <aside class="sobre-gifs">
+      <img class="pc" src="assets/pc-retro.gif" alt="Computadora retro" width="221" height="134" data-i18n-alt="alt.pc">
+      <img class="bandera" src="assets/bandera-ar.gif" alt="Bandera argentina" width="84" height="57" data-i18n-alt="alt.bandera">
+    </aside>
+  </div>
 
   <section class="seccion" aria-labelledby="contacto">
-    <h2 id="contacto">Contacto</h2>
-    <p>tengo links/botones de contacto por si desean hablar sobre alguna cuestión.</p>
+    <h2 id="contacto" data-i18n="contacto.titulo">Contacto</h2>
+    <p data-i18n="contacto.intro">tengo links/botones de contacto por si desean hablar sobre alguna cuestión.</p>
     <ul class="redes">
       <li><a href="mailto:erluzamanca@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span class="mono">erluzamanca@gmail.com</span></a></li>
       <li><a href="https://discord.com/users/1551979187529846795" rel="me"><i class="fa-brands fa-discord" aria-hidden="true"></i><span>Discord</span></a></li>

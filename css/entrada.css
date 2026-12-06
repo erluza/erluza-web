@@ -1,0 +1,105 @@
+/* Entrada del blog: versión simple del diseño de blog.albo.ar.
+   system-ui, 70ch, sin barra del sitio. Modo claro y oscuro del sistema. */
+
+:root { color-scheme: light dark; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 1em;
+  font: 1.2rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  max-width: 70ch;
+  margin: 2em auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.volver {
+  margin: 0;
+  font-size: 0.85em;
+}
+
+h1 {
+  margin: 0.4em 0 0.2em;
+  font-size: 2.1em;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+article p { margin: 1em 0; }
+
+article h2 {
+  margin: 1.6em 0 0.5em;
+  font-size: 1.4em;
+  line-height: 1.25;
+}
+
+article h3 {
+  margin: 1.4em 0 0.4em;
+  font-size: 1.15em;
+}
+
+article ul {
+  margin: 1em 0;
+  padding-left: 1.3em;
+}
+
+article li { margin: 0.25em 0; }
+
+article img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.2em 0;
+}
+
+article blockquote {
+  margin: 1.2em 0;
+  padding-left: 1em;
+  border-left: 3px solid currentColor;
+  opacity: 0.85;
+}
+
+article hr {
+  border: 0;
+  border-top: 1px solid currentColor;
+  opacity: 0.25;
+  margin: 2em 0;
+}
+
+pre {
+  padding: 1em;
+  overflow-x: auto;
+  background: rgba(127, 127, 127, 0.14);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.meta {
+  margin: 0 0 1.5em;
+  font-size: 0.9em;
+  opacity: 0.7;
+}
+
+.pie {
+  margin: 2.5em 0 1em;
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
+@media (max-width: 520px) {
+  body { font-size: 1.05rem; }
+  h1 { font-size: 1.7em; }
+  main { margin: 1.5em auto; }
+}

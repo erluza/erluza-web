@@ -20,14 +20,14 @@ jobs:
         with:
           python-version: "3.x"
       - run: python3 publicar.py
-      - name: Commit si cambió entradas.js
+      - name: Commit si cambió el blog
         run: |
-          if git diff --quiet -- blog/entradas.js; then
+          git add -A blog/
+          if git diff --cached --quiet; then
             echo "Sin cambios"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add blog/entradas.js
           git commit -m "blog: regenerar entradas"
           git push

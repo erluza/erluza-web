@@ -1,25 +1,161 @@
 #!/usr/bin/env python3
-"""Regenera blog/entradas.js a partir de los .md y .txt de blog/.
+"""Genera las páginas del blog y blog/entradas.js a partir de blog/*.md y *.txt.
 
-Cada archivo empieza con dos líneas de cabecera:
+Formato de cada entrada:
 
     Título: ...
     Fecha: dd/mm/aaaa
 
-El contenido es todo lo que sigue. Sin dependencias.
+    Contenido en Markdown simple.
+
+Sin dependencias. El HTML de la entrada sale de blog/_entrada.html.
 """
 
+import html
 import json
 import re
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 BLOG = RAIZ / "blog"
 SALIDA = BLOG / "entradas.js"
+PLANTILLA = BLOG / "_entrada.html"
+MARCA = "generado por publicar.py"
 
 RE_TITULO = re.compile(r"^\s*(?:t[ií]tulo|title)\s*:\s*(.+?)\s*$", re.IGNORECASE)
 RE_FECHA = re.compile(r"^\s*(?:fecha|date)\s*:\s*(\d{1,2}/\d{1,2}/\d{4})\s*$", re.IGNORECASE)
+
+MESES = [
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+]
+
+
+def en_linea(texto):
+    t = html.escape(texto, quote=True)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", t)
+
+    def imagen(m):
+        alt, url = m.group(1), m.group(2)
+        return f'<img src="{url}" alt="{alt}" loading="lazy">'
+
+    t = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", imagen, t)
+
+    def enlace(m):
+        texto, url = m.group(1), m.group(2)
+        if url.lower().startswith(("javascript:", "data:", "vbscript:")):
+            return texto
+        return f'<a href="{url}" rel="noopener">{texto}</a>'
+
+    t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", enlace, t)
+    return t
+
+
+def bloques(texto):
+    salida = []
+    parrafo = []
+    lista = []
+    cita = []
+    codigo = None
+
+    def cerrar_parrafo():
+        nonlocal parrafo
+        if parrafo:
+            salida.append("<p>" + en_linea(" ".join(parrafo)) + "</p>")
+            parrafo = []
+
+    def cerrar_lista():
+        nonlocal lista
+        if lista:
+            salida.append("<ul>" + "".join("<li>" + en_linea(i) + "</li>" for i in lista) + "</ul>")
+            lista = []
+
+    def cerrar_cita():
+        nonlocal cita
+        if cita:
+            salida.append("<blockquote><p>" + en_linea(" ".join(cita)) + "</p></blockquote>")
+            cita = []
+
+    def cerrar_todo():
+        cerrar_parrafo()
+        cerrar_lista()
+        cerrar_cita()
+
+    for linea in texto.split("\n"):
+        if linea.startswith("```"):
+            cerrar_todo()
+            if codigo is None:
+                codigo = []
+            else:
+                salida.append("<pre><code>" + html.escape("\n".join(codigo)) + "</code></pre>")
+                codigo = None
+            continue
+
+        if codigo is not None:
+            codigo.append(linea)
+            continue
+
+        t = linea.strip()
+        if not t:
+            cerrar_todo()
+        elif t.startswith("### "):
+            cerrar_todo()
+            salida.append("<h3>" + en_linea(t[4:]) + "</h3>")
+        elif t.startswith("## "):
+            cerrar_todo()
+            salida.append("<h2>" + en_linea(t[3:]) + "</h2>")
+        elif t.startswith("# "):
+            cerrar_todo()
+            salida.append("<h2>" + en_linea(t[2:]) + "</h2>")
+        elif t.startswith("- "):
+            cerrar_parrafo()
+            cerrar_cita()
+            lista.append(t[2:])
+        elif t.startswith("> "):
+            cerrar_parrafo()
+            cerrar_lista()
+            cita.append(t[2:])
+        elif t == "---":
+            cerrar_todo()
+            salida.append("<hr>")
+        else:
+            cerrar_lista()
+            cerrar_cita()
+            parrafo.append(t)
+
+    cerrar_todo()
+    if codigo is not None:
+        salida.append("<pre><code>" + html.escape("\n".join(codigo)) + "</code></pre>")
+
+    return "\n".join(salida)
+
+
+def resumen(contenido):
+    for linea in contenido.split("\n"):
+        t = linea.strip()
+        if not t or t.startswith(("#", "-", ">", "```", "![")):
+            continue
+        t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)
+        t = re.sub(r"[*`]", "", t)
+        if len(t) > 160:
+            t = t[:157].rstrip() + "…"
+        return t
+    return ""
+
+
+def minutos(contenido_html):
+    texto = re.sub(r"<[^>]+>", " ", contenido_html)
+    return max(1, round(len(texto.split()) / 200))
+
+
+def slug(texto):
+    base = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode("ascii")
+    base = re.sub(r"[^a-zA-Z0-9]+", "-", base).strip("-").lower()
+    return base or "entrada"
 
 
 def leer(archivo):
@@ -45,7 +181,7 @@ def leer(archivo):
         return None, "faltan Título o Fecha"
 
     try:
-        fecha = datetime.strptime(fecha, "%d/%m/%Y").strftime("%d/%m/%Y")
+        fecha_dt = datetime.strptime(fecha, "%d/%m/%Y")
     except ValueError:
         return None, "fecha inválida (usá dd/mm/aaaa)"
 
@@ -55,12 +191,22 @@ def leer(archivo):
     if not cuerpo:
         return None, "no tiene contenido"
 
-    return {"titulo": titulo, "fecha": fecha, "contenido": cuerpo}, None
+    return {
+        "titulo": titulo,
+        "fecha": fecha_dt.strftime("%d/%m/%Y"),
+        "fecha_dt": fecha_dt,
+        "contenido": cuerpo,
+    }, None
 
 
 def main():
     BLOG.mkdir(exist_ok=True)
+    if not PLANTILLA.exists():
+        raise SystemExit(f"Falta {PLANTILLA.relative_to(RAIZ)}")
+
+    plantilla = PLANTILLA.read_text(encoding="utf-8")
     entradas = []
+    usados = set()
 
     for archivo in sorted(BLOG.iterdir()):
         if archivo.suffix.lower() not in {".md", ".txt"}:
@@ -73,21 +219,64 @@ def main():
             print(f"omitido: {archivo.name} ({error})")
             continue
 
-        entrada["_ms"] = datetime.strptime(entrada["fecha"], "%d/%m/%Y").timestamp()
+        nombre = slug(archivo.stem)
+        candidato = nombre
+        n = 2
+        while candidato in usados:
+            candidato = f"{nombre}-{n}"
+            n += 1
+        usados.add(candidato)
+
+        entrada["slug"] = candidato
+        entrada["html"] = bloques(entrada["contenido"])
+        entrada["resumen"] = resumen(entrada["contenido"])
+        entrada["minutos"] = minutos(entrada["html"])
         entradas.append(entrada)
 
-    entradas.sort(key=lambda e: (-e["_ms"], e["titulo"]))
+    entradas.sort(key=lambda e: (-e["fecha_dt"].timestamp(), e["titulo"]))
+
+    # Borrar páginas generadas que ya no tienen fuente.
+    for archivo in BLOG.glob("*.html"):
+        if archivo.name.startswith("_"):
+            continue
+        try:
+            if MARCA in archivo.read_text(encoding="utf-8")[:300]:
+                archivo.unlink()
+        except OSError:
+            pass
+
     for entrada in entradas:
-        del entrada["_ms"]
+        dt = entrada["fecha_dt"]
+        fecha_larga = f"{dt.day} de {MESES[dt.month - 1]} de {dt.year}"
+        pagina = (
+            plantilla
+            .replace("{{titulo}}", html.escape(entrada["titulo"], quote=True))
+            .replace("{{resumen}}", html.escape(entrada["resumen"], quote=True))
+            .replace("{{minutos}}", str(entrada["minutos"]))
+            .replace("{{iso}}", dt.strftime("%Y-%m-%d"))
+            .replace("{{fecha_larga}}", fecha_larga)
+            .replace("{{contenido}}", entrada["html"])
+        )
+        (BLOG / f"{entrada['slug']}.html").write_text(pagina, encoding="utf-8")
+
+    datos = [
+        {
+            "titulo": e["titulo"],
+            "fecha": e["fecha"],
+            "resumen": e["resumen"],
+            "url": f"blog/{e['slug']}.html",
+        }
+        for e in entradas
+    ]
 
     SALIDA.write_text(
         "// Generado por publicar.py. No editar a mano.\n"
         "window.ENTRADAS = "
-        + json.dumps(entradas, ensure_ascii=False, indent=2)
+        + json.dumps(datos, ensure_ascii=False, indent=2)
         + ";\n",
         encoding="utf-8",
     )
-    print(f"{len(entradas)} entrada(s) en {SALIDA.relative_to(RAIZ)}")
+    print(f"{len(entradas)} entrada(s), {len(entradas)} página(s) y {SALIDA.relative_to(RAIZ)}")
 
 
 if __name__ == "__main__":
