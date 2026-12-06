@@ -21,8 +21,10 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 BLOG = RAIZ / "blog"
 SALIDA = BLOG / "entradas.js"
+SITEMAP = RAIZ / "sitemap.xml"
 PLANTILLA = BLOG / "_entrada.html"
 MARCA = "generado por publicar.py"
+SITIO = "https://erluza.dev.ar"
 
 RE_TITULO = re.compile(r"^\s*(?:t[ií]tulo|title)\s*:\s*(.+?)\s*$", re.IGNORECASE)
 RE_FECHA = re.compile(r"^\s*(?:fecha|date)\s*:\s*(\d{1,2}/\d{1,2}/\d{4})\s*$", re.IGNORECASE)
@@ -255,6 +257,7 @@ def main():
             .replace("{{minutos}}", str(entrada["minutos"]))
             .replace("{{iso}}", dt.strftime("%Y-%m-%d"))
             .replace("{{fecha_larga}}", fecha_larga)
+            .replace("{{slug}}", entrada["slug"])
             .replace("{{contenido}}", entrada["html"])
         )
         (BLOG / f"{entrada['slug']}.html").write_text(pagina, encoding="utf-8")
@@ -276,7 +279,18 @@ def main():
         + ";\n",
         encoding="utf-8",
     )
-    print(f"{len(entradas)} entrada(s), {len(entradas)} página(s) y {SALIDA.relative_to(RAIZ)}")
+
+    urls = [SITIO + "/", SITIO + "/sobre-mi.html", SITIO + "/blog.html"]
+    urls += [f"{SITIO}/blog/{e['slug']}.html" for e in entradas]
+    lineas = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    lineas += [f"  <url><loc>{u}</loc></url>" for u in urls]
+    lineas += ["</urlset>", ""]
+    SITEMAP.write_text("\n".join(lineas), encoding="utf-8")
+
+    print(f"{len(entradas)} entrada(s), {len(entradas)} página(s), {SALIDA.relative_to(RAIZ)} y {SITEMAP.name}")
 
 
 if __name__ == "__main__":

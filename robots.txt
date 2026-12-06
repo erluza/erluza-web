@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://erluza.dev.ar/sitemap.xml
