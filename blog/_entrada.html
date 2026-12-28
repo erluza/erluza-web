@@ -19,19 +19,36 @@
 <meta property="og:image:alt" content="erluza">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../css/entrada.css">
+<link rel="stylesheet" href="../../css/tachyons.min.css">
+<link rel="stylesheet" href="../../css/brutalista.css">
 </head>
-<body>
-<main>
-<p class="volver"><a href="../">← Blog</a></p>
-<h1>{{titulo}}</h1>
-<article>
-<p class="meta"><em>Tiempo estimado de lectura: {{minutos}} min.</em></p>
+<body class="bg-near-white near-black">
+
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<div class="pa3 center measure-wide lh-copy">
+
+  <p class="f4 helvetica mt0"><a href="../">Blog</a></p>
+  <h1 class="f2 helvetica lh-solid mt2 mb2">{{titulo}}</h1>
+  <p class="f7 helvetica fw3 mb1">Tiempo estimado de lectura: {{minutos}} min.</p>
+
+  <article id="contenido">
 {{contenido}}
-</article>
-<p class="pie"><em>Publicado por <strong>erluza</strong> el <time datetime="{{iso}}">{{fecha_larga}}</time>.</em></p>
-<p class="volver"><a href="../">Volver al blog</a></p>
-</main>
+  </article>
+
+  <p class="f7 helvetica fw3">Publicado por <strong>erluza</strong> el <time datetime="{{iso}}">{{fecha_larga}}</time>.</p>
+  <p class="mt4 f4 helvetica"><a href="../">Volver al blog</a></p>
+
+</div>
+
+<footer>
+  <div class="light-gray bg-near-black">
+    <section class="pa3 center measure-wide lh-copy mt0 cf calisto">
+      <p>© <span id="anio">2026</span> erluza. Pje. Mompox 1735, CABA, República Argentina. Las Malvinas son Argentinas!</p>
+    </section>
+  </div>
+</footer>
+
 <script>
 if (location.protocol === 'file:') {
   document.querySelectorAll('a[href$="/"]').forEach(function (a) {

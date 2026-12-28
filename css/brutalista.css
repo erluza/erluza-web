@@ -1,0 +1,65 @@
+html { font-size: 21px; }
+
+.helvetica { font-family: Helvetica, sans-serif; }
+
+.lst-square { list-style-type: square; }
+
+.lsp-outside { list-style-position: outside; }
+
+@media screen and (min-width: 30em) {
+  .lst-square-ns { list-style-type: square; }
+  .lsp-outside-ns { list-style-position: outside; }
+}
+
+@media (prefers-contrast: more) {
+  .fw1, .fw2, .fw3 { font-weight: 400; }
+  .bg-near-white { background-color: rgb(255, 255, 255); }
+  .bg-near-black { background-color: rgb(0, 0, 0); }
+  .near-white { color: rgb(255, 255, 255); }
+  .near-black { color: rgb(0, 0, 0); }
+}
+
+.light-mode-only { display: inline; }
+
+.dark-mode-only { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  .b--dark-gray { border-color: rgb(204, 204, 204); }
+  .b--moon-gray { border-color: rgb(51, 51, 51); }
+  .b--silver { border-color: rgb(102, 102, 102); }
+  .bg-near-black { background-color: rgb(238, 238, 238); }
+  .bg-near-white { background-color: rgb(17, 17, 17); }
+  .bg-white { background-color: rgb(0, 0, 0); }
+  .bg-yellow { background-color: rgb(221, 221, 221); }
+  .black-always { color: rgb(0, 0, 0); }
+  .black { color: rgb(255, 255, 255); }
+  .dark-gray { color: rgb(204, 204, 204); }
+  .light-blue { color: rgb(0, 68, 158); }
+  .light-gray { color: rgb(17, 17, 17); }
+  .mid-gray { color: rgb(102, 102, 102); }
+  .near-black { color: rgb(221, 221, 221); }
+  .near-white { color: rgb(17, 17, 17); }
+  .red { color: rgb(255, 51, 51); }
+  .shadow-5 { border: thin solid; box-shadow: rgba(255, 255, 255, 0.4) 0px 0px 4px 2px; }
+  aside.bg-near-white { background-color: rgb(34, 34, 34); }
+  aside.bg-washed-blue.dark-gray { color: rgb(34, 34, 34); }
+  aside input[type="submit"] { border: thin solid white; background-color: rgb(68, 68, 68); color: rgb(221, 221, 221); border-radius: 4px; }
+  a:link { color: rgb(205, 236, 255); }
+  a:link.light-blue { color: rgb(0, 68, 158); }
+  a:visited { color: rgb(164, 99, 242); }
+  a:visited.light-blue { color: rgb(94, 44, 165); }
+  .light-mode-only { display: none; }
+  .dark-mode-only { display: inline; }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  .bg-near-black { background-color: rgb(255, 255, 255); }
+  .bg-near-white { background-color: rgb(0, 0, 0); }
+}
+
+.always-near-black { color: rgb(17, 17, 17); }
+
+.salto { position: absolute; left: -9999px; top: 0; }
+.salto:focus { left: 0; top: 0; background: #fff; color: #111; padding: 0.5rem; z-index: 10; }
+
+[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }

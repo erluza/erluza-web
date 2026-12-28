@@ -43,7 +43,7 @@ def en_linea(texto):
 
     def imagen(m):
         alt, url = m.group(1), m.group(2)
-        return f'<img src="{url}" alt="{alt}" loading="lazy">'
+        return f'<img class="db mw-100 ba b--silver br1" src="{url}" alt="{alt}" loading="lazy">'
 
     t = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", imagen, t)
 
@@ -73,7 +73,7 @@ def bloques(texto):
     def cerrar_lista():
         nonlocal lista
         if lista:
-            salida.append("<ul>" + "".join("<li>" + en_linea(i) + "</li>" for i in lista) + "</ul>")
+            salida.append('<ul class="pl0-ns pl3 lst-square lsp-outside">' + "".join("<li>" + en_linea(i) + "</li>" for i in lista) + "</ul>")
             lista = []
 
     def cerrar_cita():
@@ -106,13 +106,13 @@ def bloques(texto):
             cerrar_todo()
         elif t.startswith("### "):
             cerrar_todo()
-            salida.append("<h3>" + en_linea(t[4:]) + "</h3>")
+            salida.append('<h3 class="helvetica f4">' + en_linea(t[4:]) + "</h3>")
         elif t.startswith("## "):
             cerrar_todo()
-            salida.append("<h2>" + en_linea(t[3:]) + "</h2>")
+            salida.append('<h2 class="helvetica f3">' + en_linea(t[3:]) + "</h2>")
         elif t.startswith("# "):
             cerrar_todo()
-            salida.append("<h2>" + en_linea(t[2:]) + "</h2>")
+            salida.append('<h2 class="helvetica f3">' + en_linea(t[2:]) + "</h2>")
         elif t.startswith("- "):
             cerrar_parrafo()
             cerrar_cita()

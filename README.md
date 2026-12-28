@@ -5,6 +5,7 @@ Sitio personal de erluza. HTML, CSS y JavaScript, sin build ni dependencias.
 - `index.html`: inicio y proyectos
 - `sobre-mi/`: página personal
 - `blog/`: índice del blog, entradas en Markdown y `entradas.js`
+- `css/`: Tachyons 4.12 y `brutalista.css`, el bloque del sistema visual
 - `publicar.py`: regenera las páginas del blog, `blog/entradas.js` y `sitemap.xml`
 
 ## Publicar una entrada

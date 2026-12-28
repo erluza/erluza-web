@@ -18,42 +18,49 @@
 <meta property="og:image:alt" content="erluza">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdnjs.cloudflare.com">
-<link rel="stylesheet" href="../css/estilos.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="../css/tachyons.min.css">
+<link rel="stylesheet" href="../css/brutalista.css">
 </head>
-<body>
+<body class="bg-near-white near-black">
 
 <a class="salto" href="#contenido">Saltar al contenido</a>
 
-<header class="cabecera">
-  <div class="barra">
-    <a class="marca" href="../">
-      <img src="../assets/logo.png" alt="erluza" width="107" height="26">
-    </a>
+<div class="pa3 center measure-wide lh-copy">
+
+  <header class="bb b--silver mb3">
+    <h1 class="f-subheadline-ns f1 helvetica lh-solid mt0 mb3">
+      <small class="f2-ns f3 db">erluza</small>
+      Blog
+    </h1>
+    <h2 class="helvetica mt0 fw3">Notas sobre programación, hardware, Linux y juegos retro.</h2>
+    <nav aria-label="Secciones">
+      <ul class="f4 pl0-ns pl3 lst-square lsp-outside">
+        <li><a href="../">Inicio</a></li>
+        <li><a href="../sobre-mi/">Sobre mí</a></li>
+        <li><a href="./" aria-current="page">Blog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+
+    <div id="lista-blog">
+      <p id="blog-vacio">No hay blogs disponibles.</p>
+    </div>
+
+  </main>
+
+</div>
+
+<footer>
+  <div class="light-gray bg-near-black">
+    <section class="pa3 center measure-wide lh-copy mt0 cf calisto">
+      <p>© <span id="anio">2026</span> erluza. Pje. Mompox 1735, CABA, República Argentina. Las Malvinas son Argentinas!</p>
+    </section>
   </div>
-  <nav class="nav" aria-label="Secciones">
-    <a href="../">Inicio</a>
-    <a href="../sobre-mi/">Sobre mí</a>
-    <a href="./" aria-current="page">Blog</a>
-  </nav>
-</header>
-
-<main id="contenido">
-
-  <h1>Blog</h1>
-
-  <div id="lista-blog">
-    <p class="muted" id="blog-vacio">No hay blogs disponibles.</p>
-  </div>
-
-</main>
-
-<footer class="pie">
-  <p>© <span id="anio">2026</span> erluza. Pje. Mompox 1735, CABA, República Argentina. Las Malvinas son Argentinas!</p>
 </footer>
 
 <script src="entradas.js"></script>
-<script src="../js/sitio.js"></script>
+<script src="../js/sitio.js?v=2"></script>
 </body>
 </html>
