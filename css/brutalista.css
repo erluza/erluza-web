@@ -23,6 +23,8 @@ html { font-size: 21px; }
 
 .dark-mode-only { display: none; }
 
+a:visited { color: #0000ee; }
+
 @media (prefers-color-scheme: dark) {
   .b--dark-gray { border-color: rgb(204, 204, 204); }
   .b--moon-gray { border-color: rgb(51, 51, 51); }
@@ -46,7 +48,7 @@ html { font-size: 21px; }
   aside input[type="submit"] { border: thin solid white; background-color: rgb(68, 68, 68); color: rgb(221, 221, 221); border-radius: 4px; }
   a:link { color: rgb(205, 236, 255); }
   a:link.light-blue { color: rgb(0, 68, 158); }
-  a:visited { color: rgb(164, 99, 242); }
+  a:visited { color: rgb(205, 236, 255); }
   a:visited.light-blue { color: rgb(94, 44, 165); }
   .light-mode-only { display: none; }
   .dark-mode-only { display: inline; }
